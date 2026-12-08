@@ -59,10 +59,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [account, setAccount] = useState<AccountStatus | null>(null);
   const [compliance, setCompliance] = useState<BusinessCompliance | null>(null);
   const [loading, setLoading] = useState(true);
-  const [initialLoadComplete, setInitialLoadComplete] = useState(false);
-  useEffect(() => {
-    if (!loading) setInitialLoadComplete(true);
-  }, [loading]);
   // Supabase can emit SIGNED_IN again when the browser tab regains focus. Keep
   // the resolved user id so this reconfirmation does not remount the whole app.
   const hydratedProfileUserIdRef = useRef<string | null>(null);
@@ -400,7 +396,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCompliance(null);
   };
 
-  if (loading && !initialLoadComplete) {
+  if (loading) {
     return <Loading />;
   }
 
